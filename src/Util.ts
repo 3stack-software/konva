@@ -1,5 +1,6 @@
 import { glob, Konva } from './Global';
 import { Node } from './Node';
+import { requestAnimFrame } from './Frames'
 import { IRect, RGB, RGBA } from './types';
 
 export type Point = {
@@ -581,16 +582,7 @@ export const Util = {
   },
 
   requestAnimFrame(callback: Function) {
-    animQueue.push(callback);
-    if (animQueue.length === 1) {
-      requestAnimationFrame(function() {
-        const queue = animQueue;
-        animQueue = [];
-        queue.forEach(function(cb) {
-          cb();
-        });
-      });
-    }
+    requestAnimFrame(callback);
   },
   createCanvasElement() {
     var canvas = document.createElement('canvas');
