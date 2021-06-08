@@ -518,8 +518,7 @@ var OBJECT_ARRAY = '[object Array]',
     yellow: [255, 255, 0],
     yellowgreen: [154, 205, 5]
   },
-  RGB_REGEX = /rgb\((\d{1,3}),(\d{1,3}),(\d{1,3})\)/,
-  animQueue: Array<Function> = [];
+  RGB_REGEX = /rgb\((\d{1,3}),(\d{1,3}),(\d{1,3})\)/;
 
 /**
  * @namespace Util
@@ -577,19 +576,6 @@ export const Util = {
       return 1;
     } else {
       return -1;
-    }
-  },
-
-  requestAnimFrame(callback: Function) {
-    animQueue.push(callback);
-    if (animQueue.length === 1) {
-      requestAnimationFrame(function() {
-        const queue = animQueue;
-        animQueue = [];
-        queue.forEach(function(cb) {
-          cb();
-        });
-      });
     }
   },
   createCanvasElement() {

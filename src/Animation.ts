@@ -1,6 +1,7 @@
 import { glob } from './Global';
 import { Layer } from './Layer';
 import { IFrame, AnimationFn } from './types';
+import { enqueueFrame } from './Frames';
 
 var now = (function(): () => number {
   if (glob.performance && glob.performance.now) {
@@ -160,11 +161,10 @@ export class Animation {
 
   static animations = [];
   static animIdCounter = 0;
-  static animRunning = false;
 
   static _addAnimation(anim) {
     this.animations.push(anim);
-    this._handleAnimation();
+    enqueueFrame();
   }
   static _removeAnimation(anim) {
     var id = anim.id,
@@ -181,7 +181,7 @@ export class Animation {
   }
 
   static _runFrames() {
-    var layerHash = {},
+    var layerHash = new Map(),
       animations = this.animations,
       anim,
       layers,
@@ -190,7 +190,6 @@ export class Animation {
       i,
       layersLen,
       layer,
-      key,
       needRedraw;
     /*
      * loop through all animations and execute animation
@@ -226,31 +225,11 @@ export class Animation {
         layer = layers[i];
 
         if (layer._id !== undefined) {
-          layerHash[layer._id] = layer;
+          layerHash.set(layer._id, layer);
         }
       }
     }
 
-    for (key in layerHash) {
-      if (!layerHash.hasOwnProperty(key)) {
-        continue;
-      }
-      layerHash[key].draw();
-    }
-  }
-  static _animationLoop() {
-    var Anim = Animation;
-    if (Anim.animations.length) {
-      Anim._runFrames();
-      requestAnimationFrame(Anim._animationLoop);
-    } else {
-      Anim.animRunning = false;
-    }
-  }
-  static _handleAnimation() {
-    if (!this.animRunning) {
-      this.animRunning = true;
-      requestAnimationFrame(this._animationLoop);
-    }
+    return layerHash;
   }
 }

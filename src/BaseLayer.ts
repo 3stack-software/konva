@@ -4,6 +4,7 @@ import { Node } from './Node';
 import { Factory } from './Factory';
 import { SceneCanvas, HitCanvas } from './Canvas';
 import { Stage } from './Stage';
+import { requestLayerDraw } from './Frames';
 
 import { GetSet } from './types';
 import { Group } from './Group';
@@ -29,8 +30,6 @@ export interface LayerConfig extends ContainerConfig {
 export abstract class BaseLayer extends Container<Group | Shape> {
   canvas = new SceneCanvas();
   hitCanvas: HitCanvas;
-
-  _waitingForDraw = false;
 
   constructor(config?: LayerConfig) {
     super(config);
@@ -267,13 +266,7 @@ export abstract class BaseLayer extends Container<Group | Shape> {
    * @return {Konva.Layer} this
    */
   batchDraw() {
-    if (!this._waitingForDraw) {
-      this._waitingForDraw = true;
-      Util.requestAnimFrame(() => {
-        this.draw();
-        this._waitingForDraw = false;
-      });
-    }
+    requestLayerDraw(this);
     return this;
   }
 
