@@ -1,4 +1,5 @@
-import { Util, Collection } from './Util';
+import { Util } from './Util';
+import { Collection } from './Collection';
 import { Container } from './Container';
 import { _registerNode } from './Global';
 import { Node } from './Node';

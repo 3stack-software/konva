@@ -1,4 +1,5 @@
-import { Util, Collection } from './Util';
+import { Util } from './Util';
+import { Collection } from './Collection';
 import { Factory } from './Factory';
 import { Node, NodeConfig } from './Node';
 import { DD } from './DragAndDrop';

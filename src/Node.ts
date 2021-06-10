@@ -1,9 +1,11 @@
-import { Util, Collection, Transform, RectConf, Point } from './Util';
+import { Util } from './Util';
+import { Collection } from './Collection';
+import { Transform } from './Transform';
 import { Factory } from './Factory';
 import { SceneCanvas, HitCanvas, Canvas } from './Canvas';
 import { Konva, _NODES_REGISTRY } from './Global';
 import { Container } from './Container';
-import { GetSet, Vector2d, IRect } from './types';
+import { GetSet, Vector2d, IRect, Point, RectConf } from './types';
 import { DD } from './DragAndDrop';
 import {
   getNumberValidator,

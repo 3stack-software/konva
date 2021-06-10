@@ -57,10 +57,10 @@ declare namespace Konva {
   export type Container = import('./Container').Container<Node>;
   export type ContainerConfig = import('./Container').ContainerConfig;
 
-  export const Collection: typeof import('./Util').Collection;
-  export type Collection<Node> = import('./Util').Collection<Node>;
+  export const Collection: typeof import('./Collection').Collection;
+  export type Collection<Node> = import('./Collection').Collection<Node>;
   export const Util: typeof import('./Util').Util;
-  
+
   export const Context: typeof import('./Context').Context;
   export type Context = import('./Context').Context;
 

@@ -1,7 +1,10 @@
 // what is core parts of Konva?
 import { Konva as Global } from './Global';
 
-import { Collection, Util, Transform } from './Util';
+import { Util } from './Util';
+import { Collection } from './Collection';
+import { Transform } from './Transform';
+
 import { Node, ids, names } from './Node';
 import { Container } from './Container';
 

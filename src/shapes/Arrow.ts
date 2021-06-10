@@ -1,4 +1,4 @@
-import { Collection } from '../Util';
+import { Collection } from '../Collection';
 import { Factory } from '../Factory';
 import { Line, LineConfig } from './Line';
 import { GetSet } from '../types';

@@ -1,10 +1,12 @@
-import { Shape } from './Shape';
-import { Stage } from './Stage';
-
 export interface GetSet<Type, This> {
   (): Type;
   (v: Type): This;
 }
+
+export type Point = {
+  x: number;
+  y: number;
+};
 
 export interface Vector2d {
   x: number;
@@ -12,6 +14,13 @@ export interface Vector2d {
 }
 
 export interface IRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface RectConf {
   x: number;
   y: number;
   width: number;

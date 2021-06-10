@@ -1,4 +1,5 @@
-import { Util, Collection } from '../Util';
+import { Util } from '../Util';
+import { Collection } from '../Collection';
 import { Factory } from '../Factory';
 import { Shape, ShapeConfig } from '../Shape';
 import { Path } from './Path';

@@ -1,4 +1,5 @@
-import { Util, Collection, Point } from './Util';
+import { Util } from './Util';
+import { Collection } from './Collection';
 import { Container, ContainerConfig } from './Container';
 import { Node } from './Node';
 import { Factory } from './Factory';
@@ -6,7 +7,7 @@ import { SceneCanvas, HitCanvas } from './Canvas';
 import { Stage } from './Stage';
 import { requestLayerDraw } from './Frames';
 
-import { GetSet } from './types';
+import { GetSet, Point } from './types';
 import { Group } from './Group';
 import { Shape } from './Shape';
 

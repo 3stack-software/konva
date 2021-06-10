@@ -1,4 +1,5 @@
-import { Util, Collection, Point } from './Util';
+import { Util } from './Util';
+import { Collection } from './Collection';
 import { Container } from './Container';
 import { Factory } from './Factory';
 import { BaseLayer } from './BaseLayer';
@@ -7,7 +8,7 @@ import { shapes } from './Shape';
 import { getBooleanValidator } from './Validators';
 import { _registerNode } from './Global';
 
-import { GetSet } from './types';
+import { GetSet, Point } from './types';
 
 // constants
 var HASH = '#',
