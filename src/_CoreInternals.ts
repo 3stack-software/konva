@@ -1,7 +1,7 @@
 // what is core parts of Konva?
 import { Konva as Global } from './Global';
 
-import { Util } from './Util';
+import { _assign, Util } from './Util';
 import { Collection } from './Collection';
 import { Transform } from './Transform';
 
@@ -25,7 +25,7 @@ import { Tween, Easings } from './Tween';
 import { Context } from './Context';
 import { Canvas } from './Canvas';
 
-export const Konva = Util._assign(Global, {
+export const Konva = _assign(Global, {
   Collection,
   Util,
   Transform,

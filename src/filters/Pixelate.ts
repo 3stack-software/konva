@@ -1,6 +1,6 @@
 /*eslint-disable max-depth */
 import { Factory } from '../Factory';
-import { Util } from '../Util';
+import * as Util from '../Util';
 import { Node, Filter } from '../Node';
 import { getNumberValidator } from '../Validators';
 

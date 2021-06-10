@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import { KonvaError } from './Util';
 import { Collection } from './Collection';
 import { Container } from './Container';
 import { BaseLayer } from './BaseLayer';
@@ -27,7 +27,7 @@ export class FastLayer extends BaseLayer {
   _validateAdd(child) {
     var type = child.getType();
     if (type !== 'Shape') {
-      Util.throw('You may only add shapes to a fast layer.');
+      throw new KonvaError('You may only add shapes to a fast layer.');
     }
   }
   _setCanvasSize(width, height) {

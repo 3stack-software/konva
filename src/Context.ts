@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import * as Util from './Util';
 import { Konva } from './Global';
 import { Canvas } from './Canvas';
 import { Shape } from './Shape';
@@ -643,7 +643,6 @@ export class Context {
   _enableTrace() {
     var that = this,
       len = CONTEXT_METHODS.length,
-      _simplifyArray = Util._simplifyArray,
       origSetter = this.setAttr,
       n,
       args;
@@ -654,7 +653,7 @@ export class Context {
         ret;
 
       that[methodName] = function() {
-        args = _simplifyArray(Array.prototype.slice.call(arguments, 0));
+        args = Util._simplifyArray(Array.prototype.slice.call(arguments, 0));
         ret = origMethod.apply(that, arguments);
 
         that._trace({

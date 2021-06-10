@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import { KonvaError } from './Util';
 import { Collection } from './Collection';
 import { Container } from './Container';
 import { _registerNode } from './Global';
@@ -20,7 +20,7 @@ export class Group extends Container<Group | Shape> {
   _validateAdd(child: Node) {
     var type = child.getType();
     if (type !== 'Group' && type !== 'Shape') {
-      Util.throw('You may only add groups and shapes to groups.');
+      throw new KonvaError('You may only add groups and shapes to groups.');
     }
   }
 }

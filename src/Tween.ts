@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import * as Util from './Util';
 import { Animation } from './Animation';
 import { Node } from './Node';
 import { Konva } from './Global';

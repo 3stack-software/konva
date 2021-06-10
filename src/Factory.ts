@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import * as Util from './Util';
 import { getComponentValidator } from './Validators';
 
 var GET = 'get',
@@ -46,7 +46,6 @@ export const Factory = {
   },
   addComponentsGetterSetter(constructor, attr, components, validator?, after?) {
     var len = components.length,
-      capitalize = Util._capitalize,
       getter = Util._propToGet(attr),
       setter = Util._propToSet(attr),
       n,
@@ -58,7 +57,7 @@ export const Factory = {
 
       for (n = 0; n < len; n++) {
         component = components[n];
-        ret[component] = this.getAttr(attr + capitalize(component));
+        ret[component] = this.getAttr(attr + Util._capitalize(component));
       }
 
       return ret;
@@ -83,7 +82,7 @@ export const Factory = {
         if (!val.hasOwnProperty(key)) {
           continue;
         }
-        this._setAttr(attr + capitalize(key), val[key]);
+        this._setAttr(attr + Util._capitalize(key), val[key]);
       }
 
       this._fireChangeEvent(attr, oldVal, val);
