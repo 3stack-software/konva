@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import * as Util from './Util';
 import { Factory } from './Factory';
 import { Container, ContainerConfig } from './Container';
 import { Konva } from './Global';
@@ -138,7 +138,7 @@ export class Stage extends Container<BaseLayer> {
     const isFastLayer = child.getType() === 'FastLayer';
     const valid = isLayer || isFastLayer;
     if (!valid) {
-      Util.throw('You may only add layers to the stage.');
+      throw new Util.KonvaError('You may only add layers to the stage.');
     }
   }
 

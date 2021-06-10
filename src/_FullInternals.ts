@@ -1,5 +1,6 @@
 // we need to import core of the Konva and then extend it with all additional objects
 
+import { _assign } from './Util';
 import { Konva as Core } from './_CoreInternals';
 
 // shapes
@@ -44,7 +45,7 @@ import { Sepia } from './filters/Sepia';
 import { Solarize } from './filters/Solarize';
 import { Threshold } from './filters/Threshold';
 
-export const Konva = Core.Util._assign(Core, {
+export const Konva = _assign(Core, {
   Arc,
   ArcPath,
   Arrow,

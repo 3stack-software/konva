@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import * as Util from './Util';
 import { getComponentValidator } from './Validators';
 
 var GET = 'get',

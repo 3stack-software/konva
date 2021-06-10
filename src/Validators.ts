@@ -1,5 +1,5 @@
 import { Konva } from './Global';
-import { Util } from './Util';
+import * as Util from './Util';
 
 function _formatValue(val: any) {
   if (Util._isString(val)) {
@@ -22,6 +22,7 @@ export function RGBComponent(val: number) {
   }
   return Math.round(val);
 }
+
 export function alphaComponent(val: number) {
   if (val > 1) {
     return 1;
@@ -48,6 +49,7 @@ export function getNumberValidator() {
     };
   }
 }
+
 export function getNumberOrAutoValidator() {
   if (Konva.isUnminified) {
     return function<T extends string>(val: T, attr: string): T|void {
@@ -66,6 +68,7 @@ export function getNumberOrAutoValidator() {
     };
   }
 }
+
 export function getStringValidator() {
   if (Konva.isUnminified) {
     return function(val: any, attr: string) {
@@ -81,6 +84,7 @@ export function getStringValidator() {
     };
   }
 }
+
 export function getFunctionValidator() {
   if (Konva.isUnminified) {
     return function(val: any, attr: string) {
@@ -96,6 +100,7 @@ export function getFunctionValidator() {
     };
   }
 }
+
 export function getNumberArrayValidator() {
   if (Konva.isUnminified) {
     return function(val: any, attr: string) {
@@ -123,6 +128,7 @@ export function getNumberArrayValidator() {
     };
   }
 }
+
 export function getBooleanValidator() {
   if (Konva.isUnminified) {
     return function(val: any, attr: string) {
@@ -139,6 +145,7 @@ export function getBooleanValidator() {
     };
   }
 }
+
 export function getComponentValidator(components: any) {
   if (Konva.isUnminified) {
     return function(val: any, attr: string) {

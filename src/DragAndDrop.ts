@@ -1,7 +1,7 @@
 import { Konva } from './Global';
 import { Node } from './Node';
 import { Vector2d } from './types';
-import { Util } from './Util';
+import * as Util from './Util';
 
 export const DD = {
   get isDragging() {

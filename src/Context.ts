@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import * as Util from './Util';
 import { Konva } from './Global';
 import { Canvas } from './Canvas';
 import { Shape } from './Shape';

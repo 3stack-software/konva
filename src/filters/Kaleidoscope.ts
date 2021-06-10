@@ -1,6 +1,6 @@
 import { Factory } from '../Factory';
 import { Node, Filter } from '../Node';
-import { Util } from '../Util';
+import * as Util from '../Util';
 import { getNumberValidator } from '../Validators';
 
 /*

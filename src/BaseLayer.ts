@@ -1,4 +1,4 @@
-import { Util } from './Util';
+import * as Util from './Util';
 import { Collection } from './Collection';
 import { Container, ContainerConfig } from './Container';
 import { Node } from './Node';
