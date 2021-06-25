@@ -1,12 +1,17 @@
 import { Animation } from './Animation';
 import { BaseLayer } from './BaseLayer';
+import { Konva } from './Global';
 
 let layerQueue: Map<Number, BaseLayer> = new Map();
-let frameEnqueued = false;
+let frameEnqueued = 0;
 let callbacksQueue: Array<Function> = [];
 
 function frameLoop() {
-  frameEnqueued = false;
+  frameEnqueued -= 1;
+  if (frameEnqueued > 0) {
+    requestAnimationFrame(frameLoop);
+    return;
+  }
 
   let again = false;
   // copy and prevent additions during the loop
@@ -38,7 +43,7 @@ export function enqueueFrame() {
   if (frameEnqueued) {
     return;
   }
-  frameEnqueued = true;
+  frameEnqueued = Konva.frameRatio;
   requestAnimationFrame(frameLoop);
 }
 

@@ -95,6 +95,7 @@ export const Konva = {
   clickDistance: 9,
   clickWindow: 250,
   dblClickWindow: 400,
+  frameRatio: 1,
   getAngle(angle) {
     return Konva.angleDeg ? angle * PI_OVER_180 : angle;
   },
