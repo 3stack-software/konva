@@ -99,7 +99,7 @@ export class Context {
 
   constructor(canvas: Canvas) {
     this.canvas = canvas;
-    this._context = canvas._canvas.getContext('2d') as CanvasRenderingContext2D;
+    this._context = canvas._canvas.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
     this._currentTransform = [1, 0, 0, 1, 0, 0];
     this._transformStack = [];
     if (Konva.enableTrace) {
