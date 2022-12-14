@@ -92,6 +92,7 @@ function getDummyContext(): CanvasRenderingContext2D {
 }
 
 export const shapes: Map<number, Node> = new Map();
+export const tombstones: Set<number> = new Set();
 
 // TODO: idea - use only "remove" (or destroy method)
 // how? on add, check that every inner shape has reference in konva store with color
@@ -413,6 +414,7 @@ export class Shape<Config extends ShapeConfig = ShapeConfig> extends Node<
   destroy() {
     Node.prototype.destroy.call(this);
     shapes.delete(this.colorId);
+    tombstones.add(this.colorId);
     this.colorId = null;
     this.colorKey = null;
     return this;

@@ -1,12 +1,18 @@
 import { Animation } from './Animation';
 import { BaseLayer } from './BaseLayer';
+import { tombstones } from './Shape';
 
 let layerQueue: Map<Number, BaseLayer> = new Map();
 let frameEnqueued = false;
 let callbacksQueue: Array<Function> = [];
+let i = 0;
 
 function frameLoop() {
   frameEnqueued = false;
+  i = (i + 1) & 31;
+  if (i === 0) {
+    tombstones.clear();
+  }
 
   let again = false;
   // copy and prevent additions during the loop

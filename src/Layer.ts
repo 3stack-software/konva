@@ -4,7 +4,7 @@ import { Container } from './Container';
 import { Factory } from './Factory';
 import { BaseLayer } from './BaseLayer';
 import { HitCanvas } from './Canvas';
-import { shapes } from './Shape';
+import {shapes, tombstones} from './Shape';
 import { getBooleanValidator } from './Validators';
 import { _registerNode } from './Global';
 
@@ -137,8 +137,9 @@ export class Layer extends BaseLayer {
           shape: shape
         };
       }
+      const tombstone = tombstones.has(colorKey);
       return {
-        antialiased: true
+        antialiased: !tombstone
       };
     } else if (p3 > 0) {
       // antialiased pixel
