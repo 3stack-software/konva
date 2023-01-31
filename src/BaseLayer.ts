@@ -54,6 +54,14 @@ export abstract class BaseLayer extends Container<Group | Shape> {
     return this.canvas;
   }
   /**
+   * get native canvas element
+   * @method
+   * @name Konva.Layer#getNativeCanvasElement
+   */
+  getNativeCanvasElement() {
+    return this.canvas._canvas;
+  }
+  /**
    * get layer hit canvas
    * @method
    * @name Konva.BaseLayer#getHitCanvas

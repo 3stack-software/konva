@@ -236,6 +236,11 @@ export class Layer extends BaseLayer {
   }
 
   hitGraphEnabled: GetSet<boolean, this>;
+
+  destroy(): this {
+    Util.releaseCanvas(this.getNativeCanvasElement(), this.getHitCanvas()._canvas);
+    return super.destroy();
+  }
 }
 
 Layer.prototype.nodeType = 'Layer';

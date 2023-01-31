@@ -217,6 +217,9 @@ export class Stage extends Container<BaseLayer> {
     if (index > -1) {
       stages.splice(index, 1);
     }
+
+    Util.releaseCanvas(this.bufferCanvas._canvas, this.bufferHitCanvas._canvas)
+
     return this;
   }
   getPointerById(id: number) {

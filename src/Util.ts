@@ -806,6 +806,14 @@ export function _getFirstPointerId(evt) {
   }
 }
 
+export function releaseCanvas(...canvases: HTMLCanvasElement[]) {
+  if (!Konva.releaseCanvasOnDestroy) return;
+
+  canvases.forEach(c => {
+    c.width = 0;
+    c.height = 0;
+  })
+}
 
 export const Util = {
   getRandomColor,
