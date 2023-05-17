@@ -461,8 +461,8 @@ export class Shape<Config extends ShapeConfig = ShapeConfig> extends Node<
   getSelfRect() {
     var size = this.size();
     return {
-      x: this._centroid ? Math.round(-size.width / 2) : 0,
-      y: this._centroid ? Math.round(-size.height / 2) : 0,
+      x: this._centroid ? -size.width / 2 : 0,
+      y: this._centroid ? -size.height / 2 : 0,
       width: size.width,
       height: size.height
     };
@@ -493,22 +493,15 @@ export class Shape<Config extends ShapeConfig = ShapeConfig> extends Node<
     var width = preWidth + blurRadius * 2;
     var height = preHeight + blurRadius * 2;
 
-    // if stroke, for example = 3
-    // we need to set x to 1.5, but after Math.round it will be 2
-    // as we have additional offset we need to increase width and height by 1 pixel
-    var roundingOffset = 0;
-    if (Math.round(strokeWidth / 2) !== strokeWidth / 2) {
-      roundingOffset = 1;
-    }
     var rect = {
-      width: width + roundingOffset,
-      height: height + roundingOffset,
+      width: width,
+      height: height,
       x:
-        -Math.round(strokeWidth / 2 + blurRadius) +
+        -(strokeWidth / 2 + blurRadius) +
         Math.min(shadowOffsetX, 0) +
         fillRect.x,
       y:
-        -Math.round(strokeWidth / 2 + blurRadius) +
+        -(strokeWidth / 2 + blurRadius) +
         Math.min(shadowOffsetY, 0) +
         fillRect.y
     };
