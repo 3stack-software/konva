@@ -748,6 +748,13 @@ export class Stage extends Container<BaseLayer> {
     if (evt.pointerType !== 'mouse' && (evt.type === 'pointerup' || evt.type === 'pointercancel')) {
       this._pointerPositions.delete(evt.pointerId);
     } else {
+      if (!this._pointerPositions.has(evt.pointerId)) {
+        try {
+          throw new Error();
+        } catch (err) {
+          console.warn('new pointer', evt.pointerId, evt.pointerType, evt.type, err.stack);
+        }
+      }
       this._pointerPositions.set(evt.pointerId, {
         x, y, pointerId: evt.pointerId, pointerType: evt.pointerType, isPrimary: evt.isPrimary
       });
