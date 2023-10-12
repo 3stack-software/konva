@@ -1,7 +1,6 @@
 import { Konva } from './Global';
 import { Node } from './Node';
 import { Vector2d } from './types';
-import * as Util from './Util';
 
 export const DD = {
   get isDragging() {
@@ -42,26 +41,23 @@ export const DD = {
   _drag(evt) {
     DD._dragElements.forEach((elem, key) => {
       const { node } = elem;
-      // we need to find pointer relative to that node
-      const stage = node.getStage();
-      stage.setPointersPositions(evt);
-
       // it is possible that user call startDrag without any event
       // it that case we need to detect first movable pointer and attach it into the node
       if (elem.pointerId === undefined) {
-        elem.pointerId = Util._getFirstPointerId(evt);
+        elem.pointerId = evt.pointerId;
       }
-      const pos = stage._changedPointerPositions.get(elem.pointerId);
-
-      // not related pointer
-      if (!pos) {
+      if (evt.pointerId !== elem.pointerId) {
         return;
       }
+      const stage = node.getStage();
+      const contentPosition = stage._getContentPosition();
+      const x = (evt.clientX - contentPosition.left) / contentPosition.scaleX;
+      const y = (evt.clientY - contentPosition.top) / contentPosition.scaleY;
       if (elem.dragStatus !== 'dragging') {
         var dragDistance = node.dragDistance();
         var distance = Math.max(
-          Math.abs(pos.x - elem.startPointerPos.x),
-          Math.abs(pos.y - elem.startPointerPos.y)
+          Math.abs(x - elem.startPointerPos.x),
+          Math.abs(y - elem.startPointerPos.y)
         );
         if (distance < dragDistance) {
           return;
@@ -72,7 +68,10 @@ export const DD = {
           return;
         }
       }
-      node._setDragPosition(evt, elem);
+      node._setDragPosition({
+        x: x - elem.offset.x,
+        y: y - elem.offset.y,
+      });
 
       // execute ondragmove if defined
       node.fire(
@@ -94,22 +93,12 @@ export const DD = {
       if (elem.dragStatus === 'ready') {
         return;
       }
-      const { node } = elem;
-      // we need to find pointer relative to that node
-      const stage = node.getStage();
-      if (evt) {
-        stage.setPointersPositions(evt);
-      }
-
-      const pos = stage._changedPointerPositions.get(elem.pointerId);
-
-      // that pointer is not related
-      if (!pos) {
+      const targetThisNode = evt == null || evt.pointerId === elem.pointerId;
+      if (!targetThisNode) {
         return;
       }
-
       if (elem.dragStatus === 'dragging' || elem.dragStatus === 'stopped') {
-        // if a node is stopped manully we still need to reset events:
+        // if a node is stopped manually we still need to reset events:
         DD.justDragged = true;
         Konva.listenClickTap = null;
         elem.dragStatus = 'stopped';
@@ -123,8 +112,12 @@ export const DD = {
       }
     });
   },
-  _endDragAfter(evt) {
+  _endDragAfter(evt?) {
     DD._dragElements.forEach((elem, key) => {
+      const targetThisNode = evt == null || evt.pointerId === elem.pointerId;
+      if (!targetThisNode) {
+        return;
+      }
       if (elem.dragStatus === 'stopped') {
         elem.node.fire(
           'dragend',
@@ -145,6 +138,7 @@ export const DD = {
 
 if (Konva.isBrowser) {
   window.addEventListener('pointerup', DD._endDragBefore, true);
+  window.addEventListener('pointercancel', DD._endDragBefore, true);
   window.addEventListener('pointermove', DD._drag);
   window.addEventListener('pointerup', DD._endDragAfter, false);
   window.addEventListener('pointercancel', DD._endDragAfter, false);

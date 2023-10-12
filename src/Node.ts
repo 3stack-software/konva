@@ -2334,22 +2334,10 @@ export abstract class Node<Config extends NodeConfig = NodeConfig> {
     );
   }
 
-  _setDragPosition(evt, elem) {
-    // const pointers = this.getStage().getPointersPositions();
-    // const pos = pointers.find(p => p.id === this._dragEventId);
-    const pos = this.getStage()._getPointerById(elem.pointerId);
-
-    if (!pos) {
-      return;
-    }
-    var newNodePos = {
-      x: pos.x - elem.offset.x,
-      y: pos.y - elem.offset.y
-    };
-
+  _setDragPosition(newNodePos) {
     var dbf = this.dragBoundFunc();
     if (dbf !== undefined) {
-      const bounded = dbf.call(this, newNodePos, evt);
+      const bounded = dbf.call(this, newNodePos);
       if (!bounded) {
         Util.warn(
           'dragBoundFunc did not return any value. That is unexpected behavior. You must return new absolute position from dragBoundFunc.'
